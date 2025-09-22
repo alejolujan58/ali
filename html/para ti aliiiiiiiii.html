@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día de las Flores Amarillas</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      overflow: hidden;
+      position: relative;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Estrellas animadas */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: blink 2s infinite ease-in-out;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Estrellas fugaces */
+    .shooting-star {
+      position: absolute;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, white, transparent);
+      opacity: 0;
+      transform: rotate (-45deg)
+      animation: shoot 3s ease-in-out forwards;
+    }
+
+    @keyframes shoot {
+      0% { opacity: 0; transform: translate(0, 0); rotate(-45deg); }
+      10% { opacity: 1; }
+      100% { transform: translate(300px, 300px); rotate(-45deg); opacity: 0; }
+    }
+    
+    /* Confeti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      opacity: 0.8;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .flowers {
+      width: 250px;
+      max-width: 80%;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(255, 255, 0, 0.6);
+      margin-bottom: 20px;
+    }
+
+    .flowers {
+      animation: pulse 4s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.03); filter: brightness(1.1); }
+    }
+
+    .message {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ffe066;
+      text-shadow: 0 0 15px rgba(255, 255, 0, 0.8);
+    }
+
+    .sub-message {
+      font-size: 1.4rem;
+      margin-top: 5px;
+      color: #fff8d6;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 1s;
+      text-shadow: 0 0 10px rgba(255, 255, 200, 0.8);
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+     }
+
+    /* Estilo del botón */
+    .play-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 15px;
+      background: yellow;
+      color: black;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.3);
+    }
+    .play-btn:hover {
+      background: gold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎵 Música de fondo -->
+  <audio id="bg-music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+  
+  <button class="play-btn" onclick="document.getElementById('bg-music').play()">🎵</button>
+
+  <!-- Estrellas en el fondo -->
+  <script>
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.animationDelay = Math.random() * 2 + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+  <script>
+    function createShootingStar() {
+      const star = document.createElement('div');
+      star.className = 'shooting-star';
+      star.style.top = Math.random() * 50 + 'vh'; // Mitad superior de la pantalla
+      star.style.left = Math.random() * 80 + 'vw'; // Un poco de margen
+      document.body.appendChild(star);
+    
+      // Quitar la estrella después de la animación
+      setTimeout(() => {
+       star.remove();
+      }, 3000);
+    }
+
+    // Crear una estrella fugaz cada 4-6 segundos
+    setInterval(createShootingStar, Math.random() * 2000 + 4000);
+  </script>
+
+  <script>
+    function createConfetti() {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+
+      // Posición inicial aleatoria en la parte superior
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.backgroundColor = getRandomColor();
+    
+      document.body.appendChild(confetti);
+
+      // Quitar confeti después de caer
+      setTimeout(() => {
+      confetti.remove();
+      }, 3000);
+    }
+
+    function getRandomColor() {
+      const colors = ['#FFD700', '#FF4500', '#00CED1', '#FF69B4', '#7CFC00', '#1E90FF'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // Generar confeti cada 150ms (hasta 20 piezas por "explosión")
+    function burstConfetti() {
+       for (let i = 0; i < 20; i++) {
+        setTimeout(createConfetti, i * 150);
+      }
+    }
+
+    // Hacer una explosión de confeti cada 5 segundos
+    setInterval(burstConfetti, 5000);
+  
+    // También lanzar una al inicio
+    burstConfetti();
+  </script>
+ 
+
+  <div class="container">
+    <img class="flowers" src="flor.png" alt="Ramo de flores amarillas">
+    <div class="message">Feliz Día de las Flores Amarillas 💛</div>
+    <div class="sub-message" style="animation-delay: 1s;">Para ti Ali 🌼</div>
+    <div class="sub-message" style="animation-delay: 2s;">Con mucho cariño de mi para ti</div>
+  </div>
+</body>
+</html>
